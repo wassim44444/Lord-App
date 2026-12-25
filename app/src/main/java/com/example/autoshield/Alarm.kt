@@ -41,7 +41,7 @@ object Alarm {
 class AlarmReceiver : BroadcastReceiver() {
     override fun onReceive(c: Context, i: Intent) {
         android.util.Log.d("AutoShield", "alarm fired, action=${i.action} service=${BotService.instance != null}")
-        if (i.action == Intent.ACTION_BOOT_COMPLETED) {
+        if (i.action == Intent.ACTION_BOOT_COMPLETED || i.action == Intent.ACTION_MY_PACKAGE_REPLACED) {
             val left = Alarm.shieldEnd(c) - System.currentTimeMillis()
             if (left > 10_000) Alarm.setShield(c, left)
         } else {

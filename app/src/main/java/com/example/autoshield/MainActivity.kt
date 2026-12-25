@@ -183,6 +183,7 @@ class MainActivity : Activity() {
 
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
+        Updater.check(this)
         getSystemService(android.app.ActivityManager::class.java).appTasks
             .forEach { it.setExcludeFromRecents(true) }
         window.decorView.layoutDirection =
